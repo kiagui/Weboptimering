@@ -1,0 +1,132 @@
+/* #region Forside */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 333px; /* tekst | billede */
+  gap: 4rem;
+  align-items: start;
+  padding-block: 2rem 5rem;
+}
+
+.hero-text {
+  text-align: center;
+  padding-top: 3rem;
+}
+
+.hero h1 {
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 2.75rem;
+}
+
+.lead {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--color-dark);
+  max-width: 742px;
+  margin-inline: auto;
+}
+
+.hero-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-image img {
+  width: 333px;
+  height: auto;
+  aspect-ratio: 333 / 499;
+  object-fit: cover;
+  background-color: #fff;
+}
+/*CTA KONTAKT MIG*/
+.btn {
+  display: inline-block;
+  min-width: 214px;
+  padding: 0.4rem 1.5rem;
+  background-color: var(--color-green);
+  color: var(--color-text);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #69897d;
+}
+
+/*INDHOLD KOLLONNE*/
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  padding-bottom: 6rem;
+}
+.col h2 {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--color-dark);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.col h2.mt {
+  margin-top: 3.5rem;
+}
+
+/* #endregion Forside */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 257px 1fr; /* billede | tekst */
+  gap: 5rem;
+  align-items: start;
+  padding-block: 3rem 4rem;
+}
+.about-photo {
+  width: 257px;
+  aspect-ratio: 257 / 385;
+  object-fit: cover;
+  background-color: #fff;
+}
+
+.about-text {
+  text-align: center;
+}
+
+.about-text h1 {
+  font-size: var(--fs-h2); /* 32px – samme størrelse som h2 i designet */
+  font-weight: 600;
+  margin-bottom: 1.75rem;
+}
+.about-text p + p {
+  margin-top: 1.25rem; /* luft mellem afsnittene */
+}
+
+.two-col--center .col {
+  text-align: center;
+}
+
+.two-col--center .col h2 {
+  margin-bottom: 1.75rem;
+}
+
+.two-col--center .col p + p {
+  margin-top: 1rem;
+}
+
+.principles {
+  text-align: center;
+  padding-bottom: 5rem;
+}
+.principles .service {
+  width: fit-content; /* boksen bliver lige så bred som teksten */
+  margin-inline: auto; /* centrerer boksen på siden */
+}

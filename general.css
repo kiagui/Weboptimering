@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap");
+
+:root {
+  /* Margin ind fra siderne: 124px på desktop (1728px), skalerer ned på mindre skærme */
+  --side-margin: clamp(1.25rem, 7.2vw, 7.75rem); /* 20px → 124px */
+  --content-max: 1480px;
+
+  /* Farver */
+  --color-bg: #d8cbb9; /* sandfarvet baggrund */
+  --color-green: #a4ad9b; /* header, footer og knap */
+  --color-dark: #263d35; /* mørkegrøn tekst */
+  --color-text: #000000; /* brødtekst */
+
+  /* Typografi */
+  --font-main: "Fredoka", sans-serif;
+  --fs-h1: 3rem; /* 48px */
+  --fs-h2: 2rem; /* 32px */
+  --fs-nav: 2rem; /* 32px */
+  --fs-h3: 1.25rem; /* 20px */
+  --fs-body: 1.125rem; /* 18px */
+
+  --side-margin: clamp(1.25rem, 7.2vw, 7.75rem); /* 20px → 124px */
+  --content-max: 1480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Fredoka", sans-serif;
+}
+
+/* Brug denne klasse inde i ALLE sektioner */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--side-margin));
+  margin-inline: auto; /* centrerer på meget brede skærme */
+  padding-inline: var(--side-margin); /* selve marginen ind */
+}
+
+header,
+footer {
+  background: #a9b8a0; /* den grønne bjælke – går fuld bredde */
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service {
+  border-left: 5px solid var(--color-dark);
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.service h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
