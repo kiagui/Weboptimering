@@ -16,7 +16,6 @@
 .hero h1 {
   font-size: var(--fs-h1);
   font-weight: 700;
-  color: var(--color-dark);
   margin-bottom: 2.75rem;
 }
 
@@ -72,7 +71,6 @@
 .col h2 {
   font-size: var(--fs-h2);
   font-weight: 600;
-  color: var(--color-dark);
   text-align: center;
   margin-bottom: 1.5rem;
 }
@@ -110,18 +108,6 @@
   margin-top: 1.25rem; /* luft mellem afsnittene */
 }
 
-.two-col--center .col {
-  text-align: center;
-}
-
-.two-col--center .col h2 {
-  margin-bottom: 1.75rem;
-}
-
-.two-col--center .col p + p {
-  margin-top: 1rem;
-}
-
 .principles {
   text-align: center;
   padding-bottom: 5rem;
@@ -129,4 +115,97 @@
 .principles .service {
   width: fit-content; /* boksen bliver lige så bred som teksten */
   margin-inline: auto; /* centrerer boksen på siden */
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* tre lige brede bokse */
+  gap: 3.875rem; /* 62px mellem boksene, som i Figma */
+  padding-bottom: 5.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 200px;
+  padding: 1.5rem 1rem 1.25rem;
+  background-color: rgba(155, 171, 139, 0.63); /* #9BAB8B med gennemsigtighed */
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card h2 {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  text-transform: uppercase; /* teksten skrives normalt i HTML'en */
+  overflow-wrap: break-word; /* lange ord brydes i stedet for at stikke ud */
+}
+/* "Læs mere" med pilen under */
+.card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Kun linket reagerer, når man holder musen over */
+.card-link:hover {
+  text-decoration: underline;
+  color: var(--color-dark);
+}
+
+.service-section {
+  padding-bottom: 5rem;
+  scroll-margin-top: 2rem; /* lidt luft over overskriften efter hop */
+}
+
+.service-section h2 {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 0.5rem;
+}
+
+.service-lead {
+  max-width: 1348px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  margin-top: 2rem;
+}
+
+.service-grid h3 {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.service-grid p + p {
+  margin-top: 0.75rem;
+}
+
+/* Liste med lodret streg foran hvert punkt */
+.line-list {
+  list-style: none; /* fjerner punkterne */
+  padding-left: 0; /* fjerner browserens indrykning til punkterne */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.line-list li {
+  border-left: 2px solid var(--color-dark);
+  padding-left: 1rem;
+}
+
+.line-list strong {
+  display: block; /* titlen på sin egen linje */
+  margin-bottom: 0.25rem;
 }

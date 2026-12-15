@@ -32,6 +32,7 @@
 body {
   margin: 0;
   font-family: "Fredoka", sans-serif;
+  background-color: var(--color-bg);
 }
 
 /* Brug denne klasse inde i ALLE sektioner */
@@ -63,4 +64,10 @@ footer {
   font-size: var(--fs-h3);
   font-weight: 700;
   margin-bottom: 0.25rem;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-dark); /* #263d35 – den mørkegrønne */
 }
