@@ -9,17 +9,19 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <a href="index.html" aria-label="Til forsiden">Logo</a>
-      <nav aria-label="Hovedmenu">
-        <ul>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo" aria-label="Posselt +CO – til forsiden">Posselt +CO</a>
+        <nav class="main-nav" aria-label="Hovedmenu">
+          <ul>
           <li><a href="index.html">Forside</a></li>
           <li><a href="om_line_posselt.html">Om Line Posselt</a></li>
           <li><a href="hvad_jeg_loeser.html" aria-current="page">Hvad jeg løser</a></li>
           <li><a href="udvalgte_opgaver.html">Udvalgte opgaver</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main>
@@ -137,20 +139,35 @@
       </section>
     </main>
 
-    <footer>
-      <address>
-        <a href="mailto:"></a><br />
-        <a href="tel:"></a>
-      </address>
-      <nav aria-label="Sekundære links">
-        <ul>
-          <li><a href="#">LinkedIn</a></li>
-          <li><a href="#">GitHub</a></li>
+    <footer class="site-footer">
+      <div class="container">
+        <h2 class="footer-title">Kontakt information</h2>
+        <ul class="contact-list">
+          <li class="contact-item">
+            <img src="img/location.svg" alt="" class="icon">
+            <div>
+              <strong>Posselt +CO</strong>
+              <span class="address">Klerkegade 12B, København K</span>
+            </div>
+          </li>
+          <li class="contact-item">
+            <img src="img/telefon.svg" alt="" class="icon">
+            <a href="tel:+4561710310"><strong>+45 61710310</strong></a>
+          </li>
+          <li class="contact-item">
+            <img src="img/mail.svg" alt="" class="icon">
+            <a href="mailto:line@posseltplusco.dk"><strong>line@posseltplusco.dk</strong></a>
+          </li>
+          <li class="contact-item">
+            <strong>CVR 44515512</strong>
+          </li>
+          <li class="contact-item">
+            <a href="http://linkedin.com/in/lineposselt" class="linkedin">
+              <img src="img/linkedin.png" alt="LinkedIn" width="63" height="64">
+            </a>
+          </li>
         </ul>
-      </nav>
-      <p>
-        <small>Posselt +CO · CVR 44515512 · Klerkegade 12B, 2. sal, 1380 København K · +45 6171 0310 · line@posseltplusco.dk · <a href="http://linkedin.com/in/lineposselt">LinkedIn</a> &copy; 2026</small>
-      </p>
+      </div>
     </footer>
   </body>
 </html>
