@@ -26,14 +26,6 @@
   margin-bottom: 2.75rem;
 }
 
-.lead {
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  color: var(--color-dark);
-  max-width: 742px;
-  margin-inline: auto;
-}
-
 .hero-image {
   display: flex;
   flex-direction: column;
@@ -48,45 +40,10 @@
   object-fit: cover;
   background-color: #fff;
 }
-/*CTA KONTAKT MIG*/
-.btn {
-  display: inline-block;
-  min-width: 214px;
-  padding: 0.4rem 1.5rem;
-  background-color: var(--color-green);
-  color: var(--color-text);
-  font-size: var(--fs-h3);
-  font-weight: 500;
-  text-transform: uppercase;
-  text-align: center;
-  text-decoration: none;
-  border-radius: 10px;
-  transition: background-color 0.2s;
-}
-
-.btn:hover {
-  background-color: #69897d;
-}
-
-/*INDHOLD KOLLONNE*/
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6rem;
-  padding-bottom: 6rem;
-}
-.col h2 {
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-.col h2.mt {
-  margin-top: 3.5rem;
-}
 
 /* #endregion Forside */
+
+/* #region Om Line Posselt */
 
 .about-intro {
   display: grid;
@@ -124,19 +81,9 @@
   margin-inline: auto; /* centrerer boksen på siden */
 }
 
-/* Intro øverst på siden (overskrift + tekst over boksene) */
-.page-intro {
-  padding-block: 2.25rem 3.5rem; /* 36px over, 56px luft ned til boksene */
-}
+/* #endregion Om Line Posselt */
 
-.page-intro h1 {
-  margin: 0 0 0.75rem; /* lidt luft mellem overskrift og tekst */
-}
-
-.page-intro p {
-  max-width: 1100px; /* kortere linjer – lettere at læse */
-  margin: 0;
-}
+/* #region Hvad jeg løser */
 
 .cards {
   display: grid;
@@ -159,10 +106,13 @@
 }
 
 .card h2 {
-  font-size: var(--fs-h2);
+  /* skalerer med skærmen: 1.85vw = 32px ved 1728px skærm, ca. 19px ved 1032px – aldrig under 16px eller over 32px */
+  font-size: clamp(1rem, 1.85vw, 2rem);
   font-weight: 600;
   text-transform: uppercase; /* teksten skrives normalt i HTML'en */
+  max-width: 100%; /* overskriften må aldrig blive bredere end boksen */
   overflow-wrap: break-word; /* lange ord brydes i stedet for at stikke ud */
+  hyphens: auto; /* og deles med bindestreg, hvis det bliver nødvendigt */
 }
 /* "Læs mere" med pilen under */
 .card-link {
@@ -237,6 +187,10 @@
   margin-bottom: 0.25rem;
 }
 
+/* #endregion Hvad jeg løser */
+
+/* #region Udvalgte opgaver */
+
 .case-section {
   padding-bottom: 4rem;
   scroll-margin-top: 2rem; /* luft over overskriften, når man hopper hertil */
@@ -294,10 +248,15 @@
   max-width: 1355px;
 }
 
+/* #endregion Udvalgte opgaver */
+
+/* #region Kontakt */
+
 .contact-page {
   display: grid;
-  grid-template-columns: 1fr 550px;
-  gap: 4.5rem;
+  /* indhold | billede – minmax(0, 1fr) lader indholdet skrumpe, billedet skalerer mellem 280px og 550px */
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 32vw, 550px);
+  gap: clamp(2rem, 4vw, 4.5rem);
   align-items: start;
   padding-block: 5.5rem 6rem;
 }
@@ -321,49 +280,7 @@
   max-width: 336px;
 }
 
-/* Kontaktinfo: liste med ikon + tekst (bruges også i footeren) */
-.contact-list {
-  list-style: none; /* fjerner punkterne */
-  margin: 0;
-  padding: 0; /* fjerner browserens indrykning */
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem 2.5rem;
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  color: var(--color-dark);
-}
-
-.contact-item a {
-  color: inherit; /* ikke blå link-farve */
-  text-decoration: none;
-}
-
-.contact-item a:hover {
-  text-decoration: underline;
-}
-
-.contact-item .icon {
-  width: 48px;
-  height: 44px;
-  object-fit: contain;
-}
-
-.address {
-  display: block; /* adressen på sin egen linje under navnet */
-  font-size: var(--fs-body);
-  font-weight: 400;
-  color: var(--color-text);
-}
-
-/* Kontaktinfo stablet lodret (genbruger .contact-item fra footeren) */
+/* Kontaktinfo stablet lodret (genbruger .contact-list og .contact-item fra general.css) */
 .contact-list--stacked {
   flex-direction: column;
   align-items: flex-start;
@@ -423,3 +340,170 @@
   font-family: inherit;
   cursor: pointer;
 }
+
+.contact-photo {
+  width: 100%;
+  height: auto;
+}
+
+/* #endregion Kontakt */
+
+/* =====================================================================
+   START: RESPONSIV (sidespecifik) – regler til mindre skærme
+   Det fælles responsive (variabler, header, footer, knap, to kolonner)
+   ligger nederst i general.css.
+   ===================================================================== */
+
+/* ---- 0) Mindre laptops: under 1200px ---- */
+@media (max-width: 1200px) {
+  /* Kontaktsiden: overskrift og kontaktinfo stables, så de ikke presser billedet ud */
+  .contact-top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-intro h1 {
+    margin-bottom: 1rem;
+  }
+
+  .contact-list--stacked .contact-item {
+    font-size: clamp(1.125rem, 2vw, 1.75rem); /* teksten skalerer med skærmen */
+  }
+}
+
+
+/* ---- 1) Tablet og små laptops: under 1024px ---- */
+@media (max-width: 1024px) {
+  .service-grid,
+  .case {
+    gap: 3rem; /* mindre afstand mellem kolonnerne */
+  }
+
+  .cards {
+    gap: 1.5rem;
+  }
+}
+
+
+/* ---- 2) Tablet på højkant og store telefoner: under 768px ---- */
+@media (max-width: 768px) {
+  /* Alle grids bliver til én kolonne – tingene stables under hinanden */
+  .hero,
+  .about-intro,
+  .cards,
+  .service-grid,
+  .case,
+  .contact-page,
+  .contact-top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Forside: hero */
+  .hero {
+    padding-block: 1.5rem 3rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-image img {
+    max-width: 280px; /* billedet bliver ikke kæmpestort, selvom kolonnen er bred */
+  }
+
+  /* Om-siden: billedet centreres over teksten */
+  .about-intro {
+    justify-items: center;
+    padding-block: 2rem 3rem;
+  }
+
+  .about-photo {
+    width: 200px;
+  }
+
+  /* Hvad jeg løser: boksene */
+  .cards {
+    padding-bottom: 3rem;
+  }
+
+  .card {
+    min-height: auto; /* boksen må være lavere, når der er mindre tekst pr. linje */
+  }
+
+  .card h2 {
+    font-size: 1.375rem; /* 22px */
+    hyphens: auto; /* lange ord deles med bindestreg (virker pga. lang="da") */
+  }
+
+  .service-section,
+  .case-section {
+    padding-bottom: 3rem;
+  }
+
+  .service-grid {
+    margin-top: 1.5rem;
+  }
+
+  /* Udvalgte opgaver: altid tekst først, så billede */
+  .case {
+    margin-bottom: 2.5rem;
+  }
+
+  .case--reverse .case-image {
+    order: 0; /* nulstiller "order: -1", så alle opgaver står ens */
+  }
+
+  /* Kontaktsiden */
+  .contact-page {
+    padding-block: 2rem 3rem;
+  }
+
+  .contact-intro h1 {
+    margin-bottom: 1rem;
+  }
+
+  .contact-intro p {
+    max-width: none;
+  }
+
+  .contact-photo {
+    max-width: 400px;
+    justify-self: center; /* billedet centreres */
+  }
+
+  .contact-list--stacked .contact-item {
+    font-size: 1.25rem;
+  }
+
+  .contact-list--stacked .icon {
+    width: 40px;
+    height: 36px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 16px; /* mindst 16px, ellers zoomer iPhone ind, når man trykker i feltet */
+  }
+
+  .contact-form textarea {
+    min-height: 180px;
+  }
+
+  .contact-form .btn {
+    align-self: stretch; /* knappen fylder hele bredden – nem at ramme */
+  }
+}
+
+
+/* ---- 3) Telefoner: under 480px ---- */
+@media (max-width: 480px) {
+  .contact-list--stacked .contact-item {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere; /* lange mailadresser brydes i stedet for at stikke ud */
+  }
+}
+
+/* =====================================================================
+   SLUT: RESPONSIV (sidespecifik)
+   ===================================================================== */

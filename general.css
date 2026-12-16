@@ -1,5 +1,14 @@
+/* =====================================================================
+   GENERAL.CSS
+   Fælles styling, der bruges på ALLE (eller flere) sider:
+   variabler, grundopsætning, header, footer og genbrugte komponenter.
+   Styling, der kun hører til én side, ligger i style.css.
+   ===================================================================== */
+
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap");
 
+
+/* ========== VARIABLER ========== */
 :root {
   /* Margin ind fra siderne: 124px på desktop (1728px), skalerer ned på mindre skærme */
   --side-margin: clamp(1.25rem, 7.2vw, 7.75rem); /* 20px → 124px */
@@ -18,11 +27,10 @@
   --fs-nav: 1rem; /* 16px */
   --fs-h3: 1.25rem; /* 20px */
   --fs-body: 1.125rem; /* 18px */
-
-  --side-margin: clamp(1.25rem, 7.2vw, 7.75rem); /* 20px → 124px */
-  --content-max: 1480px;
 }
 
+
+/* ========== GRUNDOPSÆTNING ========== */
 *,
 *::before,
 *::after {
@@ -31,8 +39,20 @@
 
 body {
   margin: 0;
-  font-family: "Fredoka", sans-serif;
+  font-family: var(--font-main);
   background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-dark); /* #263d35 – den mørkegrønne */
+}
+
+/* Billeder må aldrig blive bredere end deres plads */
+img {
+  max-width: 100%;
+  height: auto; /* højden følger med, så billedet ikke bliver mast */
 }
 
 .container {
@@ -41,6 +61,7 @@ body {
   margin-inline: auto; /* centrerer på meget brede skærme */
   padding-inline: var(--side-margin); /* selve marginen ind */
 }
+
 
 /* ========== HEADER ========== */
 
@@ -96,6 +117,50 @@ body {
   border-bottom-color: var(--color-dark);
 }
 
+
+/* ========== KONTAKTINFO (footer på alle sider + kontaktsiden) ========== */
+.contact-list {
+  list-style: none; /* fjerner punkterne */
+  margin: 0;
+  padding: 0; /* fjerner browserens indrykning */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.contact-item a {
+  color: inherit; /* ikke blå link-farve */
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+.contact-item .icon {
+  width: 48px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.address {
+  display: block; /* adressen på sin egen linje under navnet */
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+
 /* ========== FOOTER ========== */
 .site-footer {
   padding-block: 1.25rem 1.5rem;
@@ -118,7 +183,7 @@ body {
   font-size: 0.875rem; /* 14px */
 }
 
-/* Tre led i selektoren, så den vinder over .contact-item .icon i style.css */
+/* Tre led i selektoren, så den vinder over .contact-item .icon */
 .site-footer .contact-item .icon {
   width: 24px;
   height: 24px;
@@ -134,8 +199,94 @@ body {
   height: auto;
 }
 
-/* Mindre skærme: menuen under logoet */
 
+/* ========== GENBRUGTE KOMPONENTER ========== */
+
+/* Knap – "Kontakt mig" på forsiden og "Send besked" på kontaktsiden */
+.btn {
+  display: inline-block;
+  min-width: 214px;
+  padding: 0.4rem 1.5rem;
+  background-color: var(--color-green);
+  color: var(--color-text);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #69897d;
+}
+
+/* To kolonner – bruges på forsiden og Om-siden */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  padding-bottom: 6rem;
+}
+
+.col h2 {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.col h2.mt {
+  margin-top: 3.5rem;
+}
+
+/* Liste med lodret streg – bruges på forsiden og Om-siden */
+.service {
+  border-left: 5px solid var(--color-dark);
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.service h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+/* Intro øverst på siden – bruges på "Hvad jeg løser" og "Udvalgte opgaver" */
+.page-intro {
+  padding-block: 2.25rem 3.5rem; /* 36px over, 56px luft ned til indholdet */
+}
+
+.page-intro h1 {
+  margin: 0 0 0.75rem; /* lidt luft mellem overskrift og tekst */
+}
+
+.page-intro p {
+  max-width: 1100px; /* kortere linjer – lettere at læse */
+  margin: 0;
+}
+
+
+/* =====================================================================
+   START: RESPONSIV (fælles) – variabler, header, footer og komponenter
+   Det sidespecifikke responsive ligger nederst i style.css.
+   ===================================================================== */
+
+/* ---- Tablet og små laptops: under 1024px ---- */
+@media (max-width: 1024px) {
+  :root {
+    --fs-h1: 2.5rem; /* 40px */
+    --fs-h2: 1.75rem; /* 28px */
+  }
+
+  .two-col {
+    gap: 3rem; /* mindre afstand mellem kolonnerne */
+  }
+}
+
+/* ---- Menuen lægger sig under logoet: under 860px ---- */
 @media (max-width: 860px) {
   .header-inner {
     flex-direction: column;
@@ -149,20 +300,64 @@ body {
   }
 }
 
-.service {
-  border-left: 5px solid var(--color-dark);
-  padding-left: 1.25rem;
-  margin-bottom: 1.5rem;
+/* ---- Tablet på højkant og store telefoner: under 768px ---- */
+@media (max-width: 768px) {
+  :root {
+    --fs-h1: 2rem; /* 32px */
+    --fs-h2: 1.5rem; /* 24px */
+    --fs-h3: 1.125rem; /* 18px */
+    --fs-body: 1rem; /* 16px */
+  }
+
+  .two-col {
+    grid-template-columns: 1fr; /* kolonnerne stables */
+    gap: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .col h2.mt {
+    margin-top: 2rem;
+  }
+
+  /* Footer: kontaktpunkterne stables lodret */
+  .site-footer .contact-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
 }
 
-.service h3 {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  margin-bottom: 0.25rem;
+/* ---- Telefoner: under 480px ---- */
+@media (max-width: 480px) {
+  :root {
+    --fs-h1: 1.75rem; /* 28px */
+    --fs-h2: 1.3rem; /* ca. 21px */
+  }
+
+  /* Header og footer: mindre luft ude i siderne */
+  .site-header .container,
+  .site-footer .container {
+    padding-inline: 1.25rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .main-nav ul {
+    gap: 0.25rem 1.25rem; /* lodret | vandret afstand mellem menupunkterne */
+  }
+
+  .main-nav a {
+    display: inline-block;
+    padding-block: 0.6rem; /* større trykflade til fingeren */
+  }
+
+  .btn {
+    min-width: 0;
+  }
 }
 
-h1,
-h2,
-h3 {
-  color: var(--color-dark); /* #263d35 – den mørkegrønne */
-}
+/* =====================================================================
+   SLUT: RESPONSIV (fælles)
+   ===================================================================== */
