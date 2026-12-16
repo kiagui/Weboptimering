@@ -35,7 +35,6 @@ body {
   background-color: var(--color-bg);
 }
 
-/* Brug denne klasse inde i ALLE sektioner */
 .container {
   width: 100%;
   max-width: calc(var(--content-max) + 2 * var(--side-margin));

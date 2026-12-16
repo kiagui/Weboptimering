@@ -13,6 +13,10 @@
   padding-top: 3rem;
 }
 
+.hero h2 {
+  color: var(--color-text);
+}
+
 .hero h1 {
   font-size: var(--fs-h1);
   font-weight: 700;
@@ -191,6 +195,12 @@
   margin-top: 0.75rem;
 }
 
+.section-green {
+  background-color: rgba(155, 171, 139, 0.63);
+  padding-block: 2rem 3rem;
+  margin-bottom: 3rem;
+}
+
 /* Liste med lodret streg foran hvert punkt */
 .line-list {
   list-style: none; /* fjerner punkterne */
@@ -208,4 +218,61 @@
 .line-list strong {
   display: block; /* titlen på sin egen linje */
   margin-bottom: 0.25rem;
+}
+
+.case-section {
+  padding-bottom: 4rem;
+  scroll-margin-top: 2rem; /* luft over overskriften, når man hopper hertil */
+}
+
+.case-section h2 {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 2rem;
+}
+
+/* Én opgave: tekst og billede side om side */
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center; /* tekst og billede centreres lodret */
+  margin-bottom: 3.5rem;
+}
+
+.case-text h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 0.75rem;
+}
+
+.case-text p {
+  max-width: 773px;
+}
+
+.case-image {
+  margin: 0; /* <figure> har margin som standard */
+  display: flex;
+  justify-content: center;
+}
+
+.case-image img {
+  max-width: 100%; /* billedet bruger sin egen størrelse, men bliver aldrig bredere end kolonnen */
+}
+
+/* Billede til venstre: billedet flyttes først med "order",
+   men i HTML'en står teksten stadig først (godt for skærmlæsere) */
+.case--reverse .case-image {
+  order: -1;
+}
+
+/* Opgave uden billede: teksten fylder hele bredden */
+.case--text-only {
+  grid-template-columns: 1fr;
+}
+
+.case--text-only .case-text p {
+  max-width: 1355px;
 }
