@@ -290,6 +290,18 @@
 .contact-list--stacked .icon {
   width: 64px;
   height: 52px;
+  flex-shrink: 0; /* ikonet må ikke blive klemt, når teksten er lang */
+}
+
+/* Teksten skalerer med skærmen (1.6vw = 1,6 % af skærmbredden), mellem 18px og 32px,
+   så den lange mailadresse ikke løber ind i billedet */
+.contact-list--stacked .contact-item {
+  font-size: clamp(1.125rem, 1.6vw, 2rem); /* 18px → 32px */
+  min-width: 0;
+}
+
+.contact-list--stacked .contact-item a {
+  overflow-wrap: anywhere; /* hvis der alligevel ikke er plads, brydes mailen i stedet for at stikke ud */
 }
 
 /* ---------- Formular ---------- */
@@ -354,9 +366,9 @@
    ligger nederst i general.css.
    ===================================================================== */
 
-/* ---- 0) Mindre laptops: under 1200px ---- */
-@media (max-width: 1200px) {
-  /* Kontaktsiden: overskrift og kontaktinfo stables, så de ikke presser billedet ud */
+/* ---- 0) Laptops: under 1440px ---- */
+@media (max-width: 1440px) {
+  /* Kontaktsiden: overskrift og kontaktinfo stables, så mailadressen har plads på én linje */
   .contact-top {
     grid-template-columns: 1fr;
     gap: 2rem;
