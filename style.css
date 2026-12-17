@@ -383,7 +383,6 @@
   }
 }
 
-
 /* ---- 1) Tablet og små laptops: under 1024px ---- */
 @media (max-width: 1024px) {
   .service-grid,
@@ -395,7 +394,6 @@
     gap: 1.5rem;
   }
 }
-
 
 /* ---- 2) Tablet på højkant og store telefoner: under 768px ---- */
 @media (max-width: 768px) {
@@ -506,7 +504,6 @@
     align-self: stretch; /* knappen fylder hele bredden – nem at ramme */
   }
 }
-
 
 /* ---- 3) Telefoner: under 480px ---- */
 @media (max-width: 480px) {
